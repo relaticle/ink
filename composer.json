@@ -52,7 +52,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require-dev": {
-        "laravel/mcp": "^0.9",
+        "laravel/mcp": "^1.2.1",
         "laravel/pint": "^1.30",
         "orchestra/testbench": "^11.0",
         "pestphp/pest": "^5.0",
@@ -60,7 +60,7 @@
         "laravel/sanctum": "^4.0"
     },
     "suggest": {
-        "laravel/mcp": "Required to expose the blog MCP tools (^0.9)."
+        "laravel/mcp": "Required to expose the blog MCP tools (^1.2.1)."
     },
     "config": {
         "allow-plugins": {
