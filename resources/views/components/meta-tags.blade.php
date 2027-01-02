@@ -6,7 +6,7 @@
     <meta property="og:image" content="{{ asset('storage/' . $post->featured_image) }}" />
 @endif
 <meta property="article:published_time" content="{{ $post->published_at?->toIso8601String() }}" />
-<meta property="article:modified_time" content="{{ $post->updated_at?->toIso8601String() }}" />
+<meta property="article:modified_time" content="{{ $post->modifiedAt()?->toIso8601String() }}" />
 @if($post->author)
     <meta property="article:author" content="{{ $post->author->name }}" />
 @endif

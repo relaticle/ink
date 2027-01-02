@@ -63,7 +63,7 @@ class BlogSitemapGenerator
                 ->latest('published_at')
                 ->each(function (Post $post) use ($sitemap): void {
                     $url = Url::create($post->getUrl())
-                        ->setLastModificationDate($post->updated_at)
+                        ->setLastModificationDate($post->modifiedAt())
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
                         ->setPriority(0.7);
 
