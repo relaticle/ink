@@ -152,6 +152,7 @@ Useful in your views:
 
 ```php
 $post->readingTime();       // int — minutes
+$post->modifiedAt();        // ?CarbonInterface — the later of published_at and updated_at
 $post->relatedPosts(3);     // Builder of same-category, published, !=$this->id
 $post->getUrl();            // route('blog.show', $post->slug) if registered, else fallback
 $post->tableOfContents();   // array<string, string> — fragment => heading text, from <h2>
