@@ -36,7 +36,7 @@ class StructuredData extends Component
             'headline' => $this->post->title,
             'description' => $this->post->excerpt,
             'datePublished' => $this->post->published_at?->toIso8601String(),
-            'dateModified' => $this->post->updated_at?->toIso8601String(),
+            'dateModified' => $this->post->modifiedAt()?->toIso8601String(),
             'articleBody' => Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($this->post->content))), 200),
         ];
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Relaticle\Ink\Models;
 
+use Carbon\CarbonInterface;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -320,6 +321,12 @@ class Post extends Model
         return max(1, (int) ceil($words / $wordsPerMinute));
     }
 
+    /** A scheduled post goes live after its last edit, so updated_at alone can be earlier than published_at. */
+    public function modifiedAt(): ?CarbonInterface
+    {
+        return max($this->published_at, $this->updated_at);
+    }
+
     /** Posts in this post's translation group written in another language, in any status. */
     public function siblings(): Builder
     {
@@ -547,7 +554,7 @@ class Post extends Model
             author: $this->author?->name,
             image: $this->featured_image ? asset("storage/{$this->featured_image}") : null,
             published_time: $this->published_at,
-            modified_time: $this->updated_at,
+            modified_time: $this->modifiedAt(),
             articleBody: Str::limit(
                 trim(preg_replace('/\s+/', ' ', strip_tags($this->content))),
                 200,
